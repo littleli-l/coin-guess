@@ -42,6 +42,7 @@
     padding:calc(env(safe-area-inset-top) + 8px) 14px calc(env(safe-area-inset-bottom) + 10px);
     position:relative;
   }
+  .left-pane,.right-pane{display:contents;}
 
   .notice{
     display:flex;align-items:center;justify-content:center;gap:6px;
@@ -745,6 +746,8 @@
   .trend-scroll{
     flex:1;
     min-height:0;
+    display:flex;
+    flex-direction:column;
     overflow:auto;
     -webkit-overflow-scrolling:touch;
     background:rgba(255,255,255,.035);
@@ -754,8 +757,10 @@
     touch-action:pan-x pan-y;
     position:relative;
     overscroll-behavior:contain;
+    cursor:grab;
   }
   .trend-scroll::-webkit-scrollbar{display:none;}
+  .trend-scroll.dragging{cursor:grabbing;}
 
   .trend-canvas{
     position:relative;
@@ -763,6 +768,10 @@
     line-height:0;
     overflow:hidden;
     contain:layout style;
+    align-self:flex-start;
+    flex:0 0 auto;
+    margin-top:auto;
+    margin-bottom:auto;
   }
   .trend-inner{
     display:block;
@@ -882,6 +891,115 @@
     .trend-stats{gap:6px;}
     .mini-stat b{font-size:15px;}
   }
+
+  /* ===== 电脑 / 平板横屏：双栏桌面布局 ===== */
+  @media (min-width: 900px){
+    body{align-items:center;overflow:auto;}
+    .app{
+      width:100%;max-width:1160px;height:auto;
+      display:grid;
+      grid-template-columns:minmax(0,1.14fr) minmax(380px,.86fr);
+      grid-template-rows:auto auto auto;
+      column-gap:24px;row-gap:12px;
+      padding:18px 24px;
+      align-content:center;
+    }
+    .notice{grid-column:1 / -1;margin-bottom:0;font-size:12px;padding:8px 12px;}
+    .header{grid-column:1 / -1;margin-bottom:0;}
+    .title{font-size:22px;}
+    .subtitle{font-size:13px;}
+    .header-tags{font-size:12px;}
+
+    .left-pane{
+      grid-column:1;grid-row:3;
+      display:flex;flex-direction:column;gap:12px;
+      min-width:0;min-height:0;
+    }
+    .right-pane{
+      grid-column:2;grid-row:3;
+      display:flex;flex-direction:column;gap:14px;
+      justify-content:center;
+      min-width:0;min-height:0;
+    }
+
+    .wallet-card{margin-bottom:0;padding:14px 20px;}
+    .wallet-label{font-size:12px;}
+    .wallet-value{font-size:44px;}
+    .streak{font-size:18px;}
+    .best-streak{font-size:12px;}
+
+    .stage-card{
+      flex:0 0 auto;
+      height:clamp(300px, 42vh, 430px);
+      min-height:0;max-height:none;
+      padding:16px 20px 18px;
+      border-radius:24px;
+    }
+    .round-step{font-size:13px;}
+    .guess-title{font-size:23px;}
+    .fair-tag{font-size:12px;}
+    .round-badge{font-size:13px;padding:5px 12px;}
+    .coin-wrap{padding:0;}
+    .coin3d{width:clamp(170px, 24vh, 236px);height:clamp(170px, 24vh, 236px);}
+    .coin-glyph{font-size:clamp(62px, 9vh, 96px);}
+    .prompt{font-size:14px;min-height:22px;}
+    .pop{top:78px;font-size:32px;}
+
+    .tracker-wrap{margin-top:0;}
+    .tracker{padding:3px 26px 6px 2px;}
+    .track-card{width:72px;min-height:62px;}
+    .track-card .tc-round{font-size:11px;}
+    .track-card .tc-mark{font-size:16px;}
+    .track-card .tc-delta{font-size:11px;}
+
+    .bet-card{margin-top:0;padding:16px 18px;border-radius:20px;}
+    .quick-bet-row{gap:8px;margin-bottom:12px;}
+    .quick-bet-btn{font-size:15px;padding:10px 4px;border-radius:11px;}
+    .bet-row{gap:16px;}
+    .bet-item .k{font-size:12px;}
+    .stepper-btn{width:40px;height:40px;font-size:23px;border-radius:11px;}
+    .stepper-val{font-size:26px;}
+    .payout-box{padding:10px 14px;border-radius:14px;}
+    .payout-box .v{font-size:28px;}
+    .payout-box .sub{font-size:11px;}
+
+    .action-row{margin-top:0;gap:14px;}
+    .guess-btn{padding:18px 12px;font-size:21px;border-radius:18px;}
+    .guess-btn small{font-size:12px;}
+    .relief{margin-top:0;font-size:15px;padding:12px;}
+    .footer-bar{margin-top:0;gap:10px;}
+    .footer-btn{font-size:13px;padding:12px 6px;border-radius:12px;}
+
+    .overlay{position:fixed;padding:24px max(24px, calc((100vw - 1100px) / 2));}
+    .sheet-title{font-size:22px;}
+    .sheet-sub{font-size:12px;}
+    .close-btn{padding:8px 16px;}
+    .mini-stat{padding:12px 8px;}
+    .mini-stat b{font-size:20px;}
+    .mini-stat span{font-size:11px;}
+    .record-item{font-size:15px;padding:14px 18px;}
+    .record-sub{font-size:12px;}
+    .record-delta{font-size:18px;}
+    .sheet-actions button{font-size:14px;padding:14px 8px;}
+
+    .trend-stats{gap:12px;margin-bottom:12px;}
+    .trend-tools{gap:14px;margin-bottom:10px;}
+    .trend-info{font-size:13px;}
+    .zoom-controls{gap:7px;}
+    .zoom-btn{width:32px;height:32px;font-size:19px;}
+    .zoom-label{font-size:12px;min-width:44px;}
+    .trend-legend{font-size:13px;margin-bottom:10px;}
+    .trend-legend .legend-tip{font-size:12px;}
+    .trend-scroll{padding:12px 0 8px;}
+    .trend-scroll::-webkit-scrollbar{display:block;height:10px;}
+    .trend-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:999px;}
+    .trend-scroll::-webkit-scrollbar-track{background:rgba(255,255,255,.04);border-radius:999px;}
+    .trend-foot{font-size:12px;}
+
+    .custom-box{width:min(480px,100%);margin:auto;padding:22px;}
+    .custom-box h3{font-size:20px;}
+    .custom-box p{font-size:13px;}
+  }
 </style>
 </head>
 <body>
@@ -899,6 +1017,7 @@
     <div class="header-tags">游戏记录 · 虚构演绎</div>
   </div>
 
+  <div class="left-pane">
   <div class="wallet-card">
     <div class="wallet-left">
       <span class="wallet-label">可用金币</span>
@@ -954,7 +1073,9 @@
   <div class="tracker-wrap">
     <div class="tracker" id="tracker"></div>
   </div>
+  </div>
 
+  <div class="right-pane">
   <div class="bet-card">
 
     <div class="quick-bet-row" id="quickBetRow">
@@ -1002,6 +1123,7 @@
     <button class="footer-btn" id="openRecordsBtn">记录回放</button>
     <button class="footer-btn" id="resetBtn">重置练习</button>
   </div>
+  </div>
 
   <div class="overlay" id="recordsOverlay">
     <div class="sheet-header">
@@ -1036,7 +1158,7 @@
     <div class="sheet-header">
       <div>
         <div class="sheet-title">正反走势图</div>
-        <div class="sheet-sub">正反各 50% · 历史规律 · 双指可缩放</div>
+        <div class="sheet-sub">正反各 50% · 历史规律 · 双指/滚轮可缩放</div>
       </div>
       <button class="close-btn" id="closeTrendBtn">返回游戏</button>
     </div>
@@ -1061,7 +1183,7 @@
     <div class="trend-legend">
       <span><i class="dot gold"></i>正</span>
       <span><i class="dot blue"></i>反</span>
-      <span class="legend-tip">双指缩放 · 左右滑动</span>
+      <span class="legend-tip">双指/滚轮缩放 · 滑动/拖拽平移</span>
     </div>
 
     <div class="trend-scroll" id="trendScroll">
@@ -1128,6 +1250,7 @@
 
   var trendBase = { w: 0, h: 0 };
   var trendZoom = 1;
+  var trendFit = 1;
   var trendPinch = {
     active: false,
     startDist: 1,
@@ -1139,6 +1262,20 @@
     sl: 0,
     st: 0,
     rect: null
+  };
+  var trendWheel = {
+    raf: null,
+    targetZoom: null,
+    x: 0,
+    y: 0
+  };
+  var trendDrag = {
+    active: false,
+    pointerId: null,
+    startX: 0,
+    startY: 0,
+    startScrollLeft: 0,
+    startScrollTop: 0
   };
 
   var $ = function (id) { return document.getElementById(id); };
@@ -1563,8 +1700,8 @@
 
   function applyTrendFinal() {
     if (!trendBase.w) return;
-    var w = trendBase.w * trendZoom;
-    var h = trendBase.h * trendZoom;
+    var w = trendBase.w * trendZoom * trendFit;
+    var h = trendBase.h * trendZoom * trendFit;
     el.trendCanvas.style.width = w + 'px';
     el.trendCanvas.style.height = h + 'px';
     if (el.trendInner) {
@@ -1580,8 +1717,8 @@
     zoom = Math.max(TREND_MIN_ZOOM, Math.min(TREND_MAX_ZOOM, zoom));
 
     var rect = trendPinch.rect || el.trendScroll.getBoundingClientRect();
-    var oldW = trendBase.w * trendZoom;
-    var oldH = trendBase.h * trendZoom;
+    var oldW = trendBase.w * trendZoom * trendFit;
+    var oldH = trendBase.h * trendZoom * trendFit;
     var fx = focalClientX - rect.left;
     var fy = focalClientY - rect.top;
 
@@ -1589,8 +1726,8 @@
     var ry = (fy + trendPinch.st) / (oldH || 1);
 
     trendZoom = zoom;
-    var newW = trendBase.w * zoom;
-    var newH = trendBase.h * zoom;
+    var newW = trendBase.w * zoom * trendFit;
+    var newH = trendBase.h * zoom * trendFit;
 
     el.trendCanvas.style.width = newW + 'px';
     el.trendCanvas.style.height = newH + 'px';
@@ -1619,8 +1756,8 @@
     trendPinch.st = el.trendScroll.scrollTop;
 
     if (el.trendInner) {
-      var w = trendBase.w * trendZoom;
-      var h = trendBase.h * trendZoom;
+      var w = trendBase.w * trendZoom * trendFit;
+      var h = trendBase.h * trendZoom * trendFit;
       el.trendInner.style.width = w + 'px';
       el.trendInner.style.height = h + 'px';
       el.trendInner.style.transform = 'none';
@@ -1646,26 +1783,30 @@
     el.trendScroll.scrollTop = st;
   }
 
-  function zoomToFinal(newZoom) {
+  function zoomToFinal(newZoom, focalClientX, focalClientY) {
     if (!trendBase.w) return;
     newZoom = Math.max(TREND_MIN_ZOOM, Math.min(TREND_MAX_ZOOM, newZoom));
     if (Math.abs(newZoom - trendZoom) < 0.002) return;
 
     var rect = el.trendScroll.getBoundingClientRect();
-    var oldW = trendBase.w * trendZoom;
-    var oldH = trendBase.h * trendZoom;
+    var oldW = trendBase.w * trendZoom * trendFit;
+    var oldH = trendBase.h * trendZoom * trendFit;
     var sl = el.trendScroll.scrollLeft;
     var st = el.trendScroll.scrollTop;
     var fx = rect.width / 2;
     var fy = rect.height / 2;
+    if (typeof focalClientX === 'number' && typeof focalClientY === 'number') {
+      fx = focalClientX - rect.left;
+      fy = focalClientY - rect.top;
+    }
     var rx = (fx + sl) / (oldW || 1);
     var ry = (fy + st) / (oldH || 1);
 
     trendZoom = newZoom;
     applyTrendFinal();
 
-    var newW = trendBase.w * trendZoom;
-    var newH = trendBase.h * trendZoom;
+    var newW = trendBase.w * trendZoom * trendFit;
+    var newH = trendBase.h * trendZoom * trendFit;
     el.trendScroll.scrollLeft = Math.max(0, rx * newW - fx);
     el.trendScroll.scrollTop = Math.max(0, ry * newH - fy);
   }
@@ -1725,10 +1866,20 @@
       return;
     }
 
+    // 桌面端按可用宽高整体放大图表，手机端保持原比例
+    var viewW = Math.max(360, el.trendScroll.clientWidth || 360);
+    var viewH = el.trendScroll.clientHeight || 0;
+    var isWide = !!(window.matchMedia && window.matchMedia('(min-width: 900px)').matches);
+    trendFit = isWide ? Math.max(1, Math.min(1.5, Math.min(viewH / 300, viewW / 760))) : 1;
+    var virtualW = viewW / trendFit;
+
     var colW = 78, left = 48, right = 24, top = 40;
     var yH = 118, yT = 196;
     var baseH = 282;
-    var baseW = Math.max(360, left + list.length * colW + right);
+    if (left + list.length * colW + right < virtualW) {
+      colW = (virtualW - left - right) / list.length;
+    }
+    var baseW = Math.max(virtualW, left + list.length * colW + right);
     trendBase.w = baseW;
     trendBase.h = baseH;
 
@@ -1818,7 +1969,7 @@
     el.trendInner = el.trendCanvas.querySelector('.trend-inner');
     applyTrendFinal();
 
-    el.trendFoot.textContent = '共显示最近 ' + list.length + ' 局 · 双指缩放 · 左右滑动查看更早记录';
+    el.trendFoot.textContent = '共显示最近 ' + list.length + ' 局 · 双指/滚轮缩放 · 滑动/拖拽查看更早记录';
 
     if (scrollToEnd) {
       requestAnimationFrame(function () {
@@ -1836,6 +1987,12 @@
 
   function closeTrend() {
     finishPinch();
+    if (trendWheel.raf) {
+      cancelAnimationFrame(trendWheel.raf);
+      trendWheel.raf = null;
+      trendWheel.targetZoom = null;
+    }
+    endTrendDrag();
     el.trendOverlay.classList.remove('open');
   }
 
@@ -1968,6 +2125,76 @@
   el.trendScroll.addEventListener('touchcancel', function () {
     finishPinch();
   });
+
+  /* 电脑：滚轮以鼠标位置为中心缩放走势图 */
+  el.trendScroll.addEventListener('wheel', function (e) {
+    if (!trendBase.w) return;
+
+    // 横向滚轮 / 触控板横向滑动：左右平移
+    if (!e.ctrlKey && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+      e.preventDefault();
+      el.trendScroll.scrollLeft += e.deltaX;
+      return;
+    }
+
+    e.preventDefault();
+    var dy = e.deltaY;
+    if (e.deltaMode === 1) dy *= 16;
+    else if (e.deltaMode === 2) dy *= 400;
+    if (!dy) return;
+
+    var baseZoom = trendWheel.targetZoom != null ? trendWheel.targetZoom : trendZoom;
+    var next = baseZoom * Math.exp(-dy * 0.0015);
+    next = Math.max(TREND_MIN_ZOOM, Math.min(TREND_MAX_ZOOM, next));
+    trendWheel.targetZoom = next;
+    trendWheel.x = e.clientX;
+    trendWheel.y = e.clientY;
+
+    if (!trendWheel.raf) {
+      trendWheel.raf = requestAnimationFrame(function () {
+        trendWheel.raf = null;
+        var z = trendWheel.targetZoom;
+        trendWheel.targetZoom = null;
+        if (z != null) zoomToFinal(z, trendWheel.x, trendWheel.y);
+      });
+    }
+  }, { passive: false });
+
+  /* 电脑：按住鼠标左键拖拽平移走势图 */
+  function endTrendDrag(e) {
+    if (!trendDrag.active) return;
+    if (e && e.pointerId != null && e.pointerId !== trendDrag.pointerId) return;
+    trendDrag.active = false;
+    trendDrag.pointerId = null;
+    el.trendScroll.classList.remove('dragging');
+  }
+
+  el.trendScroll.addEventListener('pointerdown', function (e) {
+    if (!trendBase.w) return;
+    if (e.pointerType !== 'mouse' && e.pointerType !== 'pen') return;
+    if (e.button !== 0) return;
+    trendDrag.active = true;
+    trendDrag.pointerId = e.pointerId;
+    trendDrag.startX = e.clientX;
+    trendDrag.startY = e.clientY;
+    trendDrag.startScrollLeft = el.trendScroll.scrollLeft;
+    trendDrag.startScrollTop = el.trendScroll.scrollTop;
+    el.trendScroll.classList.add('dragging');
+    e.preventDefault();
+  });
+
+  document.addEventListener('pointermove', function (e) {
+    if (!trendDrag.active || e.pointerId !== trendDrag.pointerId) return;
+    if (e.pointerType === 'touch') return;
+    e.preventDefault();
+    el.trendScroll.scrollLeft = trendDrag.startScrollLeft - (e.clientX - trendDrag.startX);
+    el.trendScroll.scrollTop = trendDrag.startScrollTop - (e.clientY - trendDrag.startY);
+  }, { passive: false });
+
+  document.addEventListener('pointerup', endTrendDrag);
+  document.addEventListener('pointercancel', endTrendDrag);
+  window.addEventListener('blur', function () { endTrendDrag(); });
+  el.trendScroll.addEventListener('dragstart', function (e) { e.preventDefault(); });
 
   ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (evt) {
     el.trendScroll.addEventListener(evt, function (e) {
@@ -2120,6 +2347,21 @@
 
   el.coinFloat.addEventListener('animationend', function () {
     el.coinFloat.classList.remove('toss');
+  });
+
+  /* 窗口大小变化时，按新的比例重新适配走势图 */
+  var trendResizeTimer = null;
+  window.addEventListener('resize', function () {
+    if (!el.trendOverlay.classList.contains('open')) return;
+    clearTimeout(trendResizeTimer);
+    trendResizeTimer = setTimeout(function () {
+      if (trendPinch.active) finishPinch();
+      var sl = el.trendScroll.scrollLeft;
+      var st = el.trendScroll.scrollTop;
+      renderTrend(false);
+      el.trendScroll.scrollLeft = sl;
+      el.trendScroll.scrollTop = st;
+    }, 160);
   });
 
   document.addEventListener('gesturestart', function (e) { e.preventDefault(); });
