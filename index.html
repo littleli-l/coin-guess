@@ -995,7 +995,7 @@
     </button>
   </div>
 
-  <div class="relief hidden" id="relief">💸 金币不足，免费领取 20 金币</div>
+  <div class="relief hidden" id="relief">💸 金币不足 10，免费领取 20 金币</div>
 
   <div class="footer-bar">
     <button class="footer-btn accent" id="openTrendBtn">走势图</button>
@@ -1214,6 +1214,8 @@
       if (typeof d.rotation === 'number') state.rotation = d.rotation;
       if (Array.isArray(d.history)) state.history = d.history;
     } catch (e) {}
+    // 兼容旧存档：投入低于最低额或超过余额时，自动回到 10 金币
+    if (state.bet < MIN_BET || state.bet > state.coins) state.bet = MIN_BET;
   }
 
   function save() {
@@ -1334,7 +1336,8 @@
 
     el.coin3d.style.transform = 'rotateY(' + state.rotation + 'deg)';
 
-    var needRelief = state.coins < MIN_BET || state.coins < state.bet;
+    // 只有连最低 10 金币都下不起时才显示救济金
+    var needRelief = state.coins < MIN_BET;
     el.relief.classList.toggle('hidden', !needRelief);
 
     var disabled = busy || isReplaying;
@@ -1465,10 +1468,15 @@
 
   function play(guess) {
     if (busy || isReplaying) return;
-    if (state.coins < state.bet || state.coins < MIN_BET) {
-      el.prompt.textContent = '金币不足，先领取救济金或降低投入';
+    if (state.coins < MIN_BET) {
+      el.prompt.textContent = '金币不足，先领取救济金';
       el.prompt.className = 'prompt hot';
       shake(el.relief);
+      return;
+    }
+    if (state.coins < state.bet) {
+      el.prompt.textContent = '当前投入超过余额，请降低本次投入';
+      el.prompt.className = 'prompt hot';
       return;
     }
 
@@ -1494,6 +1502,8 @@
 
     state.coins += delta;
     if (state.coins < 0) state.coins = 0;
+    // 输到余额不足以覆盖当前投入时，自动把投入降回最低 10 金币
+    if (state.bet > state.coins) state.bet = MIN_BET;
 
     state.totalPlays += 1;
     if (win) {
@@ -1994,9 +2004,17 @@
 
   el.relief.addEventListener('click', function () {
     if (busy || isReplaying) return;
+    // 只有金币不足 10 时才能领取一次；防止余额足够后仍重复加币
+    if (state.coins >= MIN_BET) return;
     state.coins += RELIEF_AMOUNT;
+    var betReset = false;
+    if (state.bet > state.coins) {
+      state.bet = MIN_BET;
+      betReset = true;
+    }
     el.prompt.className = 'prompt';
-    el.prompt.textContent = '已领取救济金 +' + RELIEF_AMOUNT + ' 金币';
+    el.prompt.textContent = '已领取救济金 +' + RELIEF_AMOUNT + ' 金币' +
+      (betReset ? '，本次投入已调整为 ' + MIN_BET + ' 金币' : '');
     bump(el.coins);
     render();
     save();

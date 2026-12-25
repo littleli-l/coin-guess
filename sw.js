@@ -1,4 +1,4 @@
-const CACHE_NAME = 'coin-guess-offline-v1';
+const CACHE_NAME = 'coin-guess-offline-v2';
 const CORE_ASSETS = ['./', './index.html'];
 
 self.addEventListener('install', event => {
